@@ -1,0 +1,31 @@
+This helps me to prevent mistakes when releasing new versions.
+
+Release:
+
+1. Check version in CMakeLists.txt - SCAP_WORKBENCH_VERSION_*
+1. git tag; git push --tags
+1. cd build; make package_source
+1. make sure the tarball contains doc/user_manual.html
+1. scp scap-workbench-x.x.x.tar.bz2 fedorahosted.org:scap-workbench
+   (it will be listed on https://fedorahosted.org/releases/s/c/scap-workbench/)
+1. Update the webpage
+1. Upload new manual
+
+Trac:
+
+1. Mark the appropriate milestone as finished
+1. Make sure there is another milestone for the next version and that it is the default milestone
+1. Add released version into versions, make it default
+
+Mailing list:
+
+1. announce it on the scap-workbench mailing list
+
+Fedora:
+
+1. Build for rawhide
+1. Build and push bodhi updates
+
+Version bump:
+
+1. CMakeLists.txt - SCAP_WORKBENCH_VERSION_*
