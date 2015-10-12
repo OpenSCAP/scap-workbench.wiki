@@ -10,16 +10,16 @@ Release:
    (it will be listed on https://fedorahosted.org/releases/s/c/scap-workbench/)
 1. Update the webpage
 1. Upload new manual
+1. Update the openscap portal version redirects (Dashboard -> Tools -> Redirection)
 
-Trac:
+GitHub issues:
 
 1. Mark the appropriate milestone as finished
 1. Make sure there is another milestone for the next version and that it is the default milestone
-1. Add released version into versions, make it default
 
 Mailing list:
 
-1. announce it on the scap-workbench mailing list
+1. announce it on the open-scap mailing list
 
 Fedora:
 
