@@ -48,16 +48,16 @@ $ ./autogen.sh ; \
 2. Compile SCAP Workbench
 -------------------------
 Now we will build latest SCAP Workbench using mingw. **Don't forget** to replace link to
-the latest release archive.
+the latest release tarball. Use the **release tarball** and NOT the automatic github tag archive!
 ```
 $ cd /tmp
-$ wget https://github.com/OpenSCAP/scap-workbench/archive/1.1.2.tar.gz -O workbench.tar.gz 
-$ tar -xzf workbench.tar.gz; mv scap-workbench* /tmp/scap-workbench
+$ wget https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.2/scap-workbench-1.1.2.tar.bz2 -O workbench.tar.bz2
+$ tar -xzbf workbench.tar.bz2; mv scap-workbench* /tmp/scap-workbench
 $ cd scap-workbench; mkdir build; cd build
 $ mingw32-cmake \
 		-D SCAP_WORKBENCH_LOCAL_SCAN_ENABLED=false \
 		-D SCAP_AS_RPM_EXECUTABLE="" \
-		-D SSH_EXECUTABLE=ssh.exe \
+		-D SSH_EXECUTABLE="ssh.exe" \
 		-D NICE_EXECUTABLE="" \
 		-D SETSID_EXECUTABLE="" \
 		../
