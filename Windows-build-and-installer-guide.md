@@ -122,6 +122,15 @@ Now, you should have .msi file in current working directory.
 ------------------------
 Use e.g. Fedora's `msiextract` to compare files of new and previous "msi". It should helps you to check that you haven't bundled file you didn't want.
 
+9. Upload the .msi package to github release
+--------------------------------------------
+
+10. Change the www.open-scap.org download link
+----------------------------------------------
+
+Go to https://www.open-scap.org/wp-admin/tools.php?page=redirection.php
+Look for /tools/scap-workbench/download-win32 and make sure it points to the uploaded MSI.
+
 ***
 - https://martin.preisler.me/2015/02/openscap-and-scap-workbench-on-windows/
 - https://github.com/OpenSCAP/scap-workbench/wiki/Release-Guide
