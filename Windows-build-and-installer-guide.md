@@ -129,7 +129,7 @@ Use e.g. Fedora's `msiextract` to compare files of new and previous "msi". It sh
 ----------------------------------------------
 
 Go to https://www.open-scap.org/wp-admin/tools.php?page=redirection.php
-Look for /tools/scap-workbench/download-win32 and make sure it points to the uploaded MSI.
+Look for `/tools/scap-workbench/download-win32` and make sure it points to the uploaded MSI.
 
 ***
 - https://martin.preisler.me/2015/02/openscap-and-scap-workbench-on-windows/
