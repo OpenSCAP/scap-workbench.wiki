@@ -33,7 +33,19 @@ $ ./autogen.sh ; \
 # make install
 ```
 
-2. Compile SCAP Workbench
+2. Get latest SSG
+-----------------
+SSG is part of SCAP Workbench *.dmg* package. Again, **don't forget** to replace
+link to the latest release! We will unpack it and move to the Workbench build directory.
+
+```
+$ cd /tmp
+$ wget https://github.com/OpenSCAP/scap-security-guide/releases/download/v0.1.31/scap-security-guide-0.1.31.zip -O ssg.zip
+$ unzip ssg.zip
+```
+You will need to move the contents to the created dmg image in the next step.
+
+3. Compile SCAP Workbench
 -------------------------
 Now we will build latest SCAP Workbench. **Don't forget** to replace link to
 the latest release tarball. Use the **release tarball** and NOT the automatic github tag archive!
@@ -43,19 +55,7 @@ $ wget https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.3/scap-w
 $ tar -xzbf workbench.tar.bz2; mv scap-workbench* /tmp/scap-workbench
 $ cd scap-workbench
 $ ./build-for-osx.sh
-# follow instructions
-```
-
-3. Get latest SSG
------------------
-SSG is part of SCAP Workbench *.dmg* package. Again, **don't forget** to replace
-link to the latest release! We will unpack it and move to the Workbench build directory.
-
-```
-$ cd /tmp
-$ wget https://github.com/OpenSCAP/scap-security-guide/releases/download/v0.1.31/scap-security-guide-0.1.31.zip -O ssg.zip
-$ unzip ssg.zip
-$ mv /tmp/scap-security-guide* /tmp/scap-workbench/build/scap-workbench/ssg
+# follow instructions, use the previously downloaded SSG ZIP
 ```
 
 4. Check files
