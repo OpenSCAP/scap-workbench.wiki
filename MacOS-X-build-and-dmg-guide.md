@@ -43,6 +43,10 @@ $ cd /tmp
 $ wget https://github.com/OpenSCAP/scap-security-guide/releases/download/v0.1.31/scap-security-guide-0.1.31.zip -O ssg.zip
 $ unzip ssg.zip
 ```
+Or use curl if wget is not available
+```
+$ curl -L https://github.com/OpenSCAP/scap-security-guide/releases/download/v0.1.31/scap-security-guide-0.1.31.zip -o ssg.zip
+```
 You will need to move the contents to the created dmg image in the next step.
 
 3. Compile SCAP Workbench
@@ -57,7 +61,10 @@ $ cd scap-workbench
 $ ./build-for-osx.sh
 # follow instructions, use the previously downloaded SSG ZIP
 ```
-
+Or use curl if wget is not available
+```
+$ curl -L https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.3/scap-workbench-1.1.3.tar.bz2 -o workbench.tar.bz2
+```
 4. Check files
 --------------
 Mount the image and try running SCAP Workbench with and without installing it into **Applications**.
