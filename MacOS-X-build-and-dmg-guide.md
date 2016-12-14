@@ -24,8 +24,8 @@ If you already have those installed run `brew update` to get the latest versions
 
 1. Install OpenSCAP from master
 -------------------------------
-In this step we will install OpenSCAP. Currently we have to use master branch to have Windows support.
-Master branch could be sometimes broken, maybe you need to fix it.
+In this step we will install OpenSCAP. Currently we have to use master branch to have OSX support.
+Master branch could be sometimes broken, maybe you need to fix it. **Make sure you merge all the branches up to get all the latest fixes!**
 ```
 $ git clone --depth 1 https://github.com/OpenSCAP/openscap.git -b master
 $ cd openscap
