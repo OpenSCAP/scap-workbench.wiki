@@ -20,6 +20,8 @@ brew install cmake
 brew install ...  # we need to figure out what we need to install here
 ```
 
+If you already have those installed run `brew update` to get the latest versions.
+
 1. Install OpenSCAP from master
 -------------------------------
 In this step we will install OpenSCAP. Currently we have to use master branch to have Windows support.
