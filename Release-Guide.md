@@ -3,6 +3,7 @@ This helps me to prevent mistakes when releasing new versions.
 Release:
 
 1. Check whether we need to update doc/user_manual.adoc with new text or screenshots, depends on what changed in the version
+1. cd build; make cppcheck; cat cppcheck.txt - review the cppcheck output for issues that are horrible = release blockers or easy to fix - we can fix them before the release quickly
 1. Check version in CMakeLists.txt - SCAP_WORKBENCH_VERSION_*
 1. git tag; git push --tags
 1. cd build; make package_source
