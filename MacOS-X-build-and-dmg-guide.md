@@ -58,7 +58,7 @@ the latest release tarball. Use the **release tarball** and NOT the automatic gi
 ```
 $ cd /tmp
 $ wget https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.3/scap-workbench-1.1.3.tar.bz2 -O workbench.tar.bz2
-$ tar -xzbf workbench.tar.bz2; mv scap-workbench* /tmp/scap-workbench
+$ tar -xzf workbench.tar.bz2; mv scap-workbench* /tmp/scap-workbench
 $ cd scap-workbench
 $ ./build-for-osx.sh
 # follow instructions, use the previously downloaded SSG ZIP
