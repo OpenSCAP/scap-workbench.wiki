@@ -57,7 +57,7 @@ Now we will build latest SCAP Workbench. **Don't forget** to replace link to
 the latest release tarball. Use the **release tarball** and NOT the automatic github tag archive!
 ```
 $ cd /tmp
-$ wget https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.3/scap-workbench-1.1.3.tar.bz2 -O workbench.tar.bz2
+$ wget https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.4/scap-workbench-1.1.4.tar.bz2 -O workbench.tar.bz2
 $ tar -xzf workbench.tar.bz2; mv scap-workbench* /tmp/scap-workbench
 $ cd scap-workbench
 $ ./build-for-osx.sh
@@ -65,7 +65,7 @@ $ ./build-for-osx.sh
 ```
 Or use curl if wget is not available
 ```
-$ curl -L https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.3/scap-workbench-1.1.3.tar.bz2 -o workbench.tar.bz2
+$ curl -L https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.4/scap-workbench-1.1.4.tar.bz2 -o workbench.tar.bz2
 ```
 4. Check files
 --------------
