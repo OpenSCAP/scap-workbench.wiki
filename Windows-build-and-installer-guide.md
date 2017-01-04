@@ -9,7 +9,7 @@ release steps.
 
 You can also use prepared automated build using Dockerfile https://github.com/ybznek/openscap-workbench-windows-build.
 
-**Make sure you refresh the SSH executable, the one bundled in ybznek's repo is quite old!**
+~~**Make sure you refresh the SSH executable, the one bundled in ybznek's repo is quite old!**~~ EDIT: I realized we carry custom patches in the Windows ssh so this is not as easy, nvm...
 
 **Please go through the guide even if you are using the automation! There are steps there not handled by the automated build!**
 
