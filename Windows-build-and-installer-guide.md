@@ -9,6 +9,8 @@ release steps.
 
 You can also use prepared automated build using Dockerfile https://github.com/ybznek/openscap-workbench-windows-build.
 
+**Please go through the guide even if you are using the automation! There are steps there not handled by the automated build!**
+
 Main prerequisites
 =============
 (Don't get them right now)
@@ -126,7 +128,7 @@ Use e.g. Fedora's `msiextract` to compare files of new and previous "msi". It sh
 9. Upload the .msi package to github release
 --------------------------------------------
 
-10. Change the www.open-scap.org download link
+10. IMPORTANT Change the www.open-scap.org download link
 ----------------------------------------------
 
 Go to https://www.open-scap.org/wp-admin/tools.php?page=redirection.php
