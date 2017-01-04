@@ -74,7 +74,7 @@ Mount the image and try running SCAP Workbench with and without installing it in
 5. Upload the .dmg image to github release
 --------------------------------------------
 
-6. Change the www.open-scap.org download link
+6. IMPORTANT Change the www.open-scap.org download link
 ----------------------------------------------
 
 Go to https://www.open-scap.org/wp-admin/tools.php?page=redirection.php
