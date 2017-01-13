@@ -57,7 +57,7 @@ the latest release tarball. Use the **release tarball** and NOT the automatic gi
 ```
 $ cd /tmp
 $ wget https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.2/scap-workbench-1.1.2.tar.bz2 -O workbench.tar.bz2
-$ tar -xzbf workbench.tar.bz2; mv scap-workbench* /tmp/scap-workbench
+$ tar -xjf workbench.tar.bz2; mv scap-workbench* /tmp/scap-workbench
 $ cd scap-workbench; mkdir build; cd build
 $ mingw32-cmake \
 		-D SCAP_WORKBENCH_LOCAL_SCAN_ENABLED=false \
