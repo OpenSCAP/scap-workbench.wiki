@@ -28,6 +28,10 @@ Fedora:
 1. Build for rawhide
 1. Build and push bodhi updates
 
+COPR:
+
+1. Build for COPR repo: https://copr.fedorainfracloud.org/coprs/openscapmaint/openscap-latest/builds/
+
 Version bump:
 
 1. CMakeLists.txt - SCAP_WORKBENCH_VERSION_*
