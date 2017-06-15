@@ -8,8 +8,7 @@ Release:
 1. git tag; git push --tags
 1. cd build; make package_source
 1. make sure the tarball contains doc/user_manual.html
-1. scp scap-workbench-x.x.x.tar.bz2 fedorahosted.org:scap-workbench
-   (it will be listed on https://fedorahosted.org/releases/s/c/scap-workbench/)
+1. Create Release draft in GitHub and Upload the tarball
 1. Update the webpage
 1. Upload new manual
 1. Update the openscap portal version redirects (Dashboard -> Tools -> Redirection)
