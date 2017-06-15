@@ -49,7 +49,6 @@ $ ./autogen.sh ; \
 	make -j 4
 # make install
 ```
-In case you get an error regarding something like #include_next<stdlib.h>, change this line to #include<stdlib.h> in the file cstdlib
 
 2. Compile SCAP Workbench
 -------------------------
@@ -72,6 +71,7 @@ $ cp ../win32-LICENSE.rtf ./
 $ sed 's;Value="[^"]*\win32-LICENSE.rtf";Value="win32-LICENSE.rtf";' -i scap-workbench.wxs # fix licence path
 $ make -j4
 ```
+In case you get an error regarding something like #include_next<stdlib.h>, change this line to #include<stdlib.h> in the file cstdlib
 
 3. Get latest SSG
 -----------------
