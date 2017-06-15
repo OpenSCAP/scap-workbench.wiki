@@ -49,6 +49,7 @@ $ ./autogen.sh ; \
 	make -j 4
 # make install
 ```
+In case you get an error regarding something like #include_next<stdlib.h>, change this line to #include<stdlib.h> in the file cstdlib
 
 2. Compile SCAP Workbench
 -------------------------
