@@ -9,7 +9,7 @@ Release:
 1. cd build; make package_source
 1. make sure the tarball contains doc/user_manual.html
 1. Create Release draft in GitHub and upload the tarball
-1. Update the webpage
+1. Update the webpage (section tools->redirections)
 1. Upload new manual
 1. Update the openscap portal version redirects (Dashboard -> Tools -> Redirection)
 
