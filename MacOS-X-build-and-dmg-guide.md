@@ -70,6 +70,7 @@ $ curl -L https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.4/sca
 4. Check files
 --------------
 Mount the image and try running SCAP Workbench with and without installing it into **Applications**.
+When mounted, there should appear some instruction to install the scap-workbench. In case the application starts right away you should execute ./build-for-osx.sh again.
 
 5. Upload the .dmg image to github release
 --------------------------------------------
