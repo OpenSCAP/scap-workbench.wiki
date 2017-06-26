@@ -88,6 +88,9 @@ $ mv /tmp/scap-security-guide* /tmp/scap-workbench/build/scap-workbench/ssg
 4. Get ssh.exe & win-ssh-askpass.exe
 ------------------------------------
 You can get newer version of these binaries, or you can extract them from old Workbench .msi package using `msiextract`. (If you use binaries from previous release, **update** link to the latest release).
+
+Do not get anything else from the old MSI, everything else must be fresh built!
+
 ```
 $ cd /tmp
 $ wget https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.1/scap-workbench-1.1.1.msi
