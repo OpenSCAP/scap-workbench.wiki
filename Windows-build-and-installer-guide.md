@@ -56,7 +56,7 @@ Now we will build latest SCAP Workbench using mingw. **Don't forget** to replace
 the latest release tarball. Use the **release tarball** and NOT the automatic github tag archive!
 ```
 $ cd /tmp
-$ wget https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.2/scap-workbench-1.1.2.tar.bz2 -O workbench.tar.bz2
+$ wget https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.5/scap-workbench-1.1.5.tar.bz2 -O workbench.tar.bz2
 $ tar -xjf workbench.tar.bz2; mv scap-workbench* /tmp/scap-workbench
 $ cd scap-workbench; mkdir build; cd build
 $ mingw32-cmake \
@@ -80,7 +80,7 @@ link to the latest release! We will unpack it and move to the Workbench build di
 
 ```
 $ cd /tmp
-$ wget https://github.com/OpenSCAP/scap-security-guide/releases/download/v0.1.30/scap-security-guide-0.1.30.zip -O ssg.zip
+$ wget https://github.com/OpenSCAP/scap-security-guide/releases/download/v0.1.33/scap-security-guide-0.1.33.zip -O ssg.zip
 $ unzip ssg.zip
 $ mv /tmp/scap-security-guide* /tmp/scap-workbench/build/scap-workbench/ssg
 ```
@@ -93,8 +93,8 @@ Do not get anything else from the old MSI, everything else must be fresh built!
 
 ```
 $ cd /tmp
-$ wget https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.1/scap-workbench-1.1.1.msi
-$ msiextract scap-workbench-1.1.1.msi
+$ wget https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.5/scap-workbench-1.1.5.msi
+$ msiextract scap-workbench-1.1.5.msi
 $ cp Program\ Files*/scap-workbench/ssh.exe             /tmp/scap-workbench/build/scap-workbench/ssh.exe
 $ cp Program\ Files*/scap-workbench/win-ssh-askpass.exe /tmp/scap-workbench/build/scap-workbench/win-ssh-askpass.exe
 ```
@@ -105,7 +105,6 @@ This step will copy required dlls to build directory. We will use previous relea
 ```
 $ cd /tmp
 $ git clone --depth 1 https://github.com/mpreisler/mingw-bundledlls
-$ cd Program\ Files*/scap-workbench/
 $ for exe in /tmp/scap-workbench/build/scap-workbench/*.exe; do /tmp/mingw-bundledlls/mingw-bundledlls "$exe" --copy; done
 ```
 
@@ -143,3 +142,10 @@ Look for `/tools/scap-workbench/download-win32` and make sure it points to the u
 ***
 - https://martin.preisler.me/2015/02/openscap-and-scap-workbench-on-windows/
 - https://github.com/OpenSCAP/scap-workbench/wiki/Release-Guide
+
+11. Checklist for common issues
+----------------------------------------------
+- libopenscap8.dll is fresh built and not from the previous release
+- version of libopenscap8.dll matches the version of headers used to build SCAP Workbench
+- SSG included in SCAP Workbench MSI is the latest release
+- ssh.exe and win-ssh-askpass.exe are compatible with the mingw DLLs (libc etc...) - THIS MAY BREAK AT SOME POINT! CHECK!
