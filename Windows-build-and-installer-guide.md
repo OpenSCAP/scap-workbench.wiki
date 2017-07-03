@@ -56,7 +56,7 @@ Now we will build latest SCAP Workbench using mingw. **Don't forget** to replace
 the latest release tarball. Use the **release tarball** and NOT the automatic github tag archive!
 ```
 $ cd /tmp
-$ wget https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.5/scap-workbench-1.1.5.tar.bz2 -O workbench.tar.bz2
+$ wget https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.5/scap-workbench-1.1.5-1.tar.bz2 -O workbench.tar.bz2
 $ tar -xjf workbench.tar.bz2; mv scap-workbench* /tmp/scap-workbench
 $ cd scap-workbench; mkdir build; cd build
 $ mingw32-cmake \
@@ -121,8 +121,8 @@ This steps should be performed on Windows.
 - Run these commands on Windows (cmd.exe)
 ```
 $ cd scap-workbench/build
-$ "C:\Program Files (x86)\WiX Toolset v3.10\bin\candle.exe" "scap-workbench.wxs"
-$ "C:\Program Files (x86)\WiX Toolset v3.10\bin\light.exe" -ext WixUIExtension "scap-workbench.wixobj"
+$ "C:\Program Files (x86)\WiX Toolset v3.11\bin\candle.exe" "scap-workbench.wxs"
+$ "C:\Program Files (x86)\WiX Toolset v3.11\bin\light.exe" -ext WixUIExtension "scap-workbench.wixobj"
 ```
 Now, you should have .msi file in current working directory.
 
