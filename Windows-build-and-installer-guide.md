@@ -80,7 +80,7 @@ link to the latest release! We will unpack it and move to the Workbench build di
 
 ```
 $ cd /tmp
-$ wget https://github.com/OpenSCAP/scap-security-guide/releases/download/v0.1.33/scap-security-guide-0.1.33.zip -O ssg.zip
+$ wget https://github.com/OpenSCAP/scap-security-guide/releases/download/v0.1.34/scap-security-guide-0.1.34.zip -O ssg.zip
 $ unzip ssg.zip
 $ mv /tmp/scap-security-guide* /tmp/scap-workbench/build/scap-workbench/ssg
 ```
