@@ -66,7 +66,7 @@ $ mingw32-cmake \
 		-D NICE_EXECUTABLE="" \
 		-D SETSID_EXECUTABLE="" \
 		../
-$ sed 's;/scap-workbench/build/ssh.exe;ssh.exe;' -i Config.h # fix ssh.exe path
+$ sed 's;/tmp/scap-workbench/build/ssh.exe;ssh.exe;' -i Config.h # fix ssh.exe path
 $ cp ../win32-LICENSE.rtf ./
 $ sed 's;Value="[^"]*\win32-LICENSE.rtf";Value="win32-LICENSE.rtf";' -i scap-workbench.wxs # fix licence path
 $ make -j4
