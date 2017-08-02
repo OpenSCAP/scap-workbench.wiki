@@ -149,3 +149,7 @@ Look for `/tools/scap-workbench/download-win32` and make sure it points to the u
 - version of libopenscap8.dll matches the version of headers used to build SCAP Workbench
 - SSG included in SCAP Workbench MSI is the latest release
 - ssh.exe and win-ssh-askpass.exe are compatible with the mingw DLLs (libc etc...) - THIS MAY BREAK AT SOME POINT! CHECK!
+
+12. Send msi to Symantec whitelist
+---------------------------------------------
+https://submit.symantec.com/whitelist/isv/
