@@ -23,7 +23,7 @@ Main prerequisites
 - [mingw-bundledlls](https://github.com/mpreisler/mingw-bundledlls)
 - ssh.exe & win-ssh-askpass.exe & .dlls
 
-Get build dependencies
+##Get build dependencies
 -----------------------
 In this step we will install some useful tools and build dependencies for OpenSCAP/SCAP Workbench.
 ```
@@ -36,7 +36,7 @@ $ dnf install -y mingw32-gcc mingw32-binutils mingw32-libxml2 \
 	msitools unzip
 ```
 
-1. Install OpenSCAP from master
+##1. Install OpenSCAP from master
 -------------------------------
 In this step we will install OpenSCAP. Currently we have to use master branch to have Windows support.
 Master branch could be sometimes broken, maybe you need to fix it. **Make sure you merge all the branches up to get all the latest fixes!**
@@ -50,7 +50,7 @@ $ ./autogen.sh ; \
 # make install
 ```
 
-2. Compile SCAP Workbench
+##2. Compile SCAP Workbench
 -------------------------
 Now we will build latest SCAP Workbench using mingw. **Don't forget** to replace link to
 the latest release tarball. Use the **release tarball** and NOT the automatic github tag archive!
@@ -73,7 +73,7 @@ $ make -j4
 ```
 In case you get an error regarding something like #include_next<stdlib.h>, change this line to #include<stdlib.h> in the file cstdlib
 
-3. Get latest SSG
+##3. Get latest SSG
 -----------------
 SSG is part of SCAP Workbench *.msi* package. Again, **don't forget** to replace
 link to the latest release! We will unpack it and move to the Workbench build directory.
@@ -85,7 +85,7 @@ $ unzip ssg.zip
 $ mv /tmp/scap-security-guide* /tmp/scap-workbench/build/scap-workbench/ssg
 ```
 
-4. Get ssh.exe & win-ssh-askpass.exe
+##4. Get ssh.exe & win-ssh-askpass.exe
 ------------------------------------
 You can get newer version of these binaries, or you can extract them from old Workbench .msi package using `msiextract`. (If you use binaries from previous release, **update** link to the latest release).
 
@@ -99,7 +99,7 @@ $ cp Program\ Files*/scap-workbench/ssh.exe             /tmp/scap-workbench/buil
 $ cp Program\ Files*/scap-workbench/win-ssh-askpass.exe /tmp/scap-workbench/build/scap-workbench/win-ssh-askpass.exe
 ```
 
-5. Get libraries using mingw-bundledlls
+##5. Get libraries using mingw-bundledlls
 ---------------------------------------
 This step will copy required dlls to build directory. We will use previous release to get missing libraries.
 ```
@@ -108,12 +108,12 @@ $ git clone --depth 1 https://github.com/mpreisler/mingw-bundledlls
 $ for exe in /tmp/scap-workbench/build/scap-workbench/*.exe; do /tmp/mingw-bundledlls/mingw-bundledlls "$exe" --copy; done
 ```
 
-6. Check files
+##6. Check files
 --------------
 You should check `/tmp/scap-workbench/build/scap-workbench.wxs`, that contains all required files to deploy.
 (SSG will maybe have new content files). You can check it also after real workbench installation or using `msiextract` from `msitools`
 
-7. Create msi & test it
+##7. Create msi & test it
 -----------------------
 This steps should be performed on Windows.
 - Copy the `/tmp/scap-workbench` directory to windows.
@@ -126,14 +126,14 @@ $ "C:\Program Files (x86)\WiX Toolset v3.11\bin\light.exe" -ext WixUIExtension "
 ```
 Now, you should have .msi file in current working directory.
 
-8. Compare .msi packages
+##8. Compare .msi packages
 ------------------------
 Use e.g. Fedora's `msiextract` to compare files of new and previous "msi". It should helps you to check that you haven't bundled file you didn't want.
 
-9. Upload the .msi package to github release
+##9. Upload the .msi package to github release
 --------------------------------------------
 
-10. IMPORTANT Change the www.open-scap.org download link
+##10. IMPORTANT Change the www.open-scap.org download link
 ----------------------------------------------
 
 Go to https://www.open-scap.org/wp-admin/tools.php?page=redirection.php
@@ -143,13 +143,13 @@ Look for `/tools/scap-workbench/download-win32` and make sure it points to the u
 - https://martin.preisler.me/2015/02/openscap-and-scap-workbench-on-windows/
 - https://github.com/OpenSCAP/scap-workbench/wiki/Release-Guide
 
-11. Checklist for common issues
+##11. Checklist for common issues
 ----------------------------------------------
 - libopenscap8.dll is fresh built and not from the previous release
 - version of libopenscap8.dll matches the version of headers used to build SCAP Workbench
 - SSG included in SCAP Workbench MSI is the latest release
 - ssh.exe and win-ssh-askpass.exe are compatible with the mingw DLLs (libc etc...) - THIS MAY BREAK AT SOME POINT! CHECK!
 
-12. Send msi to Symantec whitelist
+##12. Send msi to Symantec whitelist
 ---------------------------------------------
 https://submit.symantec.com/whitelist/isv/
