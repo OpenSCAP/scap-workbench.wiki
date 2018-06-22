@@ -9,13 +9,10 @@ release steps.
 
 You can also use prepared automated build using Dockerfile https://github.com/ybznek/openscap-workbench-windows-build.
 
-~~**Make sure you refresh the SSH executable, the one bundled in ybznek's repo is quite old!**~~ EDIT: I realized we carry custom patches in the Windows ssh so this is not as easy, nvm...
-
-**Please go through the guide even if you are using the automation! There are steps there not handled by the automated build!**
+**Please go through the guide even if you are using the automation! There are steps that are not handled by the automated build!**
 
 Main prerequisites
 =============
-(Don't get them right now)
 - [Wix toolset](http://wixtoolset.org/releases) (Windows)
 - [Latest SSG release](https://github.com/OpenSCAP/scap-security-guide/releases)
 - [Latest Workbench release](https://github.com/OpenSCAP/scap-workbench/releases)
@@ -38,21 +35,20 @@ dnf install -y mingw32-gcc mingw32-binutils mingw32-libxml2 \
 
 ## 1. Install OpenSCAP from master
 -------------------------------
-In this step we will install OpenSCAP. Currently we have to use master branch to have Windows support.
+In this step, we will build and install OpenSCAP. Currently, we have to use master branch to have Windows support.
 Master branch could be sometimes broken, maybe you need to fix it. **Make sure you merge all the branches up to get all the latest fixes!**
 
 ```sh
 git clone --depth 1 https://github.com/OpenSCAP/openscap.git -b master
 cd openscap
-./autogen.sh ; \
-	mingw32-configure --disable-probes --disable-python --disable-util-oscap-docker; \
-	make -j 4
+mingw32-cmake -DENABLE_PYTHON3=FALSE -DENABLE_PROBES=FALSE -DENABLE_OSCAP_UTIL_DOCKER=FALSE ../
+make -j 4
 make install
 ```
 
 ## 2. Compile SCAP Workbench
 -------------------------
-Now we will build latest SCAP Workbench using mingw. **Don't forget** to replace link to
+Now, we will build latest SCAP Workbench using mingw. **Don't forget** to replace link to
 the latest release tarball. Use the **release tarball** and NOT the automatic github tag archive!
 ```sh
 cd /tmp
@@ -78,11 +74,11 @@ In case you get an error regarding something like #include_next<stdlib.h>, chang
 SSG is part of SCAP Workbench *.msi* package. Again, **don't forget** to replace
 link to the latest release! We will unpack it and move to the Workbench build directory.
 
-```
-$ cd /tmp
-$ wget https://github.com/OpenSCAP/scap-security-guide/releases/download/v0.1.34/scap-security-guide-0.1.34.zip -O ssg.zip
-$ unzip ssg.zip
-$ mv /tmp/scap-security-guide* /tmp/scap-workbench/build/scap-workbench/ssg
+```sh
+cd /tmp
+wget https://github.com/OpenSCAP/scap-security-guide/releases/download/v0.1.34/scap-security-guide-0.1.34.zip -O ssg.zip
+unzip ssg.zip
+mv /tmp/scap-security-guide* /tmp/scap-workbench/build/scap-workbench/ssg
 ```
 
 ## 4. Get ssh.exe & win-ssh-askpass.exe
@@ -91,21 +87,21 @@ You can get newer version of these binaries, or you can extract them from old Wo
 
 Do not get anything else from the old MSI, everything else must be fresh built!
 
-```
-$ cd /tmp
-$ wget https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.5/scap-workbench-1.1.5.msi
-$ msiextract scap-workbench-1.1.5.msi
-$ cp Program\ Files*/scap-workbench/ssh.exe             /tmp/scap-workbench/build/scap-workbench/ssh.exe
-$ cp Program\ Files*/scap-workbench/win-ssh-askpass.exe /tmp/scap-workbench/build/scap-workbench/win-ssh-askpass.exe
+```sh
+cd /tmp
+wget https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.5/scap-workbench-1.1.5.msi
+msiextract scap-workbench-1.1.5.msi
+cp Program\ Files*/scap-workbench/ssh.exe             /tmp/scap-workbench/build/scap-workbench/ssh.exe
+cp Program\ Files*/scap-workbench/win-ssh-askpass.exe /tmp/scap-workbench/build/scap-workbench/win-ssh-askpass.exe
 ```
 
 ## 5. Get libraries using mingw-bundledlls
 ---------------------------------------
 This step will copy required dlls to build directory. We will use previous release to get missing libraries.
-```
-$ cd /tmp
-$ git clone --depth 1 https://github.com/mpreisler/mingw-bundledlls
-$ for exe in /tmp/scap-workbench/build/scap-workbench/*.exe; do /tmp/mingw-bundledlls/mingw-bundledlls "$exe" --copy; done
+```sh
+cd /tmp
+git clone --depth 1 https://github.com/mpreisler/mingw-bundledlls
+for exe in /tmp/scap-workbench/build/scap-workbench/*.exe; do /tmp/mingw-bundledlls/mingw-bundledlls "$exe" --copy; done
 ```
 
 ## 6. Check files
