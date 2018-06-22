@@ -26,8 +26,8 @@ Main prerequisites
 ## Get build dependencies
 -----------------------
 In this step we will install some useful tools and build dependencies for OpenSCAP/SCAP Workbench.
-```
-$ dnf install -y mingw32-gcc mingw32-binutils mingw32-libxml2 \
+```sh
+dnf install -y mingw32-gcc mingw32-binutils mingw32-libxml2 \
 	mingw32-libgcrypt mingw32-pthreads mingw32-libxslt \
 	mingw32-curl mingw32-pcre mingw32-qt \
 	automake autoconf libtool \
@@ -41,35 +41,35 @@ $ dnf install -y mingw32-gcc mingw32-binutils mingw32-libxml2 \
 In this step we will install OpenSCAP. Currently we have to use master branch to have Windows support.
 Master branch could be sometimes broken, maybe you need to fix it. **Make sure you merge all the branches up to get all the latest fixes!**
 
-```
-$ git clone --depth 1 https://github.com/OpenSCAP/openscap.git -b master
-$ cd openscap
-$ ./autogen.sh ; \
+```sh
+git clone --depth 1 https://github.com/OpenSCAP/openscap.git -b master
+cd openscap
+./autogen.sh ; \
 	mingw32-configure --disable-probes --disable-python --disable-util-oscap-docker; \
 	make -j 4
-# make install
+make install
 ```
 
 ## 2. Compile SCAP Workbench
 -------------------------
 Now we will build latest SCAP Workbench using mingw. **Don't forget** to replace link to
 the latest release tarball. Use the **release tarball** and NOT the automatic github tag archive!
-```
-$ cd /tmp
-$ wget https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.5/scap-workbench-1.1.5-1.tar.bz2 -O workbench.tar.bz2
-$ tar -xjf workbench.tar.bz2; mv scap-workbench* /tmp/scap-workbench
-$ cd scap-workbench; mkdir build; cd build
-$ mingw32-cmake \
+```sh
+cd /tmp
+wget https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.5/scap-workbench-1.1.5-1.tar.bz2 -O workbench.tar.bz2
+tar -xjf workbench.tar.bz2; mv scap-workbench* /tmp/scap-workbench
+cd scap-workbench; mkdir build; cd build
+mingw32-cmake \
 		-D SCAP_WORKBENCH_LOCAL_SCAN_ENABLED=false \
 		-D SCAP_AS_RPM_EXECUTABLE="" \
 		-D SSH_EXECUTABLE="ssh.exe" \
 		-D NICE_EXECUTABLE="" \
 		-D SETSID_EXECUTABLE="" \
 		../
-$ sed 's;/tmp/scap-workbench/build/ssh.exe;ssh.exe;' -i Config.h # fix ssh.exe path
-$ cp ../win32-LICENSE.rtf ./
-$ sed 's;Value="[^"]*\win32-LICENSE.rtf";Value="win32-LICENSE.rtf";' -i scap-workbench.wxs # fix licence path
-$ make -j4
+sed 's;/tmp/scap-workbench/build/ssh.exe;ssh.exe;' -i Config.h # fix ssh.exe path
+cp ../win32-LICENSE.rtf ./
+sed 's;Value="[^"]*\win32-LICENSE.rtf";Value="win32-LICENSE.rtf";' -i scap-workbench.wxs # fix licence path
+make -j4
 ```
 In case you get an error regarding something like #include_next<stdlib.h>, change this line to #include<stdlib.h> in the file cstdlib
 
