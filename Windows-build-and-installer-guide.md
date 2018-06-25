@@ -50,24 +50,41 @@ make install
 -------------------------
 Now, we will build latest SCAP Workbench using mingw. **Don't forget** to replace link to
 the latest release tarball. Use the **release tarball** and NOT the automatic github tag archive!
+
+1. Get the latest release archive
 ```sh
 cd /tmp
 wget https://github.com/OpenSCAP/scap-workbench/releases/download/1.1.5/scap-workbench-1.1.5-1.tar.bz2 -O workbench.tar.bz2
 tar -xjf workbench.tar.bz2; mv scap-workbench* /tmp/scap-workbench
-cd scap-workbench; mkdir build; cd build
+```
+2. Configure CMake with the correct build options
+```sh
+cd scap-workbench/build
 mingw32-cmake \
 		-D SCAP_WORKBENCH_LOCAL_SCAN_ENABLED=false \
 		-D SCAP_AS_RPM_EXECUTABLE="" \
 		-D SSH_EXECUTABLE="ssh.exe" \
 		-D NICE_EXECUTABLE="" \
 		-D SETSID_EXECUTABLE="" \
+                -DQT_INCLUDE_DIRS_NO_SYSTEM=ON \
 		../
-sed 's;/tmp/scap-workbench/build/ssh.exe;ssh.exe;' -i Config.h # fix ssh.exe path
+```
+3. Remove paths and copy license to build folder
+```sh
+sed 's;/tmp/scap-workbench/build/ssh.exe;ssh.exe;' -i Config.h
 cp ../win32-LICENSE.rtf ./
-sed 's;Value="[^"]*\win32-LICENSE.rtf";Value="win32-LICENSE.rtf";' -i scap-workbench.wxs # fix licence path
+sed 's;Value="[^"]*\win32-LICENSE.rtf";Value="win32-LICENSE.rtf";' -i scap-workbench.wxs
+```
+4. Run `make`
+```sh
 make -j4
 ```
-In case you get an error regarding something like #include_next<stdlib.h>, change this line to #include<stdlib.h> in the file cstdlib
+Setting `QT_INCLUDE_DIRS_NO_SYSTEM=ON` prevents the cases where you get an error regarding something like:
+```sh
+fatal error: stdlib.h: No such file or directory
+#include_next <stdlib.h>
+```
+See https://bugzilla.redhat.com/show_bug.cgi?id=1470809 for more info.
 
 ## 3. Get latest SSG
 -----------------
