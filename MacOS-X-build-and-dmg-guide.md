@@ -7,9 +7,7 @@ released SCAP Workbench for modern MacOS X versions.
 
 Main prerequisites
 =============
-- [Latest SSG release](https://github.com/OpenSCAP/scap-security-guide/releases)
 - [Latest Workbench release](https://github.com/OpenSCAP/scap-workbench/releases)
-- [OpenSCAP master](https://github.com/OpenSCAP/openscap/tree/master)
 
 Get build dependencies
 -----------------------
