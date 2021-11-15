@@ -7,7 +7,7 @@ released SCAP Workbench for Windows.
 In this guide will be used /tmp/ location for files to easier referencing between
 release steps.
 
-You can also use prepared automated build using Dockerfile https://github.com/ybznek/openscap-workbench-windows-build.
+You can also use prepared automated build using Dockerfile [https://github.com/ybznek/openscap-workbench-windows-build](https://linkify.me/arh6XBC).
 
 **Please go through the guide even if you are using the automation! There are steps that are not handled by the automated build!**
 
